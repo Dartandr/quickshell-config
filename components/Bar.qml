@@ -115,6 +115,29 @@ PanelWindow {
             spacing: 5
 
             Lang{}
+            
+            Rectangle{
+                id: bluetoothIconRoot
+                height: 30
+                width: 25
+                color: "transparent"
+
+                Image{
+                    anchors.centerIn: parent
+                    width: 20
+                    height: 30
+                    source: "../assets/icons/bluetooth.svg"
+                }
+                
+                MouseArea{
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: () => {
+                        StateService.bluetoothOpen = !StateService.bluetoothOpen
+                    }
+                }
+
+            }
 
             Loader {
                 anchors.verticalCenter: parent.verticalCenter

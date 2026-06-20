@@ -7,5 +7,6 @@ ShellRoot {
     Notifications {}
     ScreenOverlay {}
     Menu {}
+    BluetoothMenu {}
     VolumeWrapper {}
 }
