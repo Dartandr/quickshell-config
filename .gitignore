@@ -1,3 +1,6 @@
 .qmlls.ini
 config/config.js
 .qtcreator/
+__pycache__/
+*.py[cod]
+*$py.class
