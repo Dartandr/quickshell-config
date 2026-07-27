@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Hyprland
 import QtQuick
 import Quickshell.Bluetooth
 import Quickshell.Io
@@ -12,12 +13,21 @@ import QtQuick.Controls
 Loader {
     active: StateService.bluetoothOpen
     sourceComponent: PanelWindow {
+        id: bluetoothPanel
+
         exclusiveZone: 0
         anchors.right: true
         anchors.top: true
         implicitHeight: 370
         implicitWidth: 720
         color: "transparent"
+
+        // not the best (consumes first click to close menu)
+        HyprlandFocusGrab {
+            active: true
+            windows: [bluetoothPanel]
+            onCleared: StateService.bluetoothOpen = false
+        }
         
         
         Component.onDestruction: {
