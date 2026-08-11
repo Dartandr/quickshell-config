@@ -11,5 +11,7 @@ ShellRoot {
     ScreenOverlay {}
     Menu {}
     BluetoothMenu {}
+    NetworkMenu {}
+
     VolumeWrapper {}
 }

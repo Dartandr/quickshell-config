@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import Quickshell.Hyprland
+import Quickshell.Networking
 import Quickshell.Services.SystemTray
 import "../services/Colors"
 import "../services/StateService"
@@ -115,6 +116,49 @@ PanelWindow {
             spacing: 5
 
             Lang{}
+
+            Rectangle {
+                id: networkIconRoot
+                height: 30
+                width: 25
+                color: "transparent"
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 21
+                    height: 21
+                    source: "../assets/icons/network.svg"
+                    opacity: Networking.wifiEnabled ? 1 : 0.45
+                }
+
+                Rectangle {
+                    anchors {
+                        right: parent.right
+                        bottom: parent.bottom
+                        rightMargin: 1
+                        bottomMargin: 3
+                    }
+                    width: 7
+                    height: 7
+                    radius: 4
+                    color: Networking.connectivity === NetworkConnectivity.Full ? Colors.accent
+                        : Networking.connectivity === NetworkConnectivity.Limited || Networking.connectivity === NetworkConnectivity.Portal ? Colors.warning
+                        : Colors.foregroundDark
+                    border.color: Colors.main
+                    border.width: 1
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        const opening = !StateService.networkOpen
+                        StateService.networkOpen = opening
+                        if (opening)
+                            StateService.bluetoothOpen = false
+                    }
+                }
+            }
             
             Rectangle{
                 id: bluetoothIconRoot
@@ -133,7 +177,10 @@ PanelWindow {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
                     onClicked: () => {
-                        StateService.bluetoothOpen = !StateService.bluetoothOpen
+                        const opening = !StateService.bluetoothOpen
+                        StateService.bluetoothOpen = opening
+                        if (opening)
+                            StateService.networkOpen = false
                     }
                 }
 
